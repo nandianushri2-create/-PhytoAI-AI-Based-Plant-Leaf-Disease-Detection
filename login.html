@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PhytoAI | Login</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Login CSS -->
+    <link rel="stylesheet" href="login.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- Background decorations -->
+
+    <div class="background">
+
+        <span class="circle circle-1"></span>
+        <span class="circle circle-2"></span>
+        <span class="circle circle-3"></span>
+
+        <span class="leaf-shape leaf-1">⌁</span>
+        <span class="leaf-shape leaf-2">⌁</span>
+
+    </div>
+
+
+
+    <!-- LOGIN CONTAINER -->
+
+    <main class="login-container">
+
+
+        <!-- LEFT SIDE -->
+
+        <section class="login-intro">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                </div>
+
+                <span>PhytoAI</span>
+
+            </div>
+
+
+            <div class="intro-content">
+
+                <span class="ai-badge">
+
+                    <i class="fa-solid fa-sparkles"></i>
+
+                    AI POWERED
+
+                </span>
+
+
+                <h1>
+
+                    Understand Your
+                    <span>Leaf.</span>
+
+                </h1>
+
+
+                <p>
+
+                    Detect plant leaf diseases
+                    instantly with the power of AI.
+
+                    Upload a leaf image, identify
+                    possible diseases and discover
+                    useful information.
+
+                </p>
+
+
+                <div class="feature-list">
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Smart Detection
+                            </strong>
+
+                            <small>
+                                AI-powered leaf analysis
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-virus-slash"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Disease Identification
+                            </strong>
+
+                            <small>
+                                Identify common leaf diseases
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Leaf Knowledge
+                            </strong>
+
+                            <small>
+                                Learn symptoms and prevention
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="copyright">
+
+                © 2026 PhytoAI
+
+            </div>
+
+        </section>
+
+
+
+        <!-- RIGHT SIDE -->
+
+        <section class="login-card">
+
+
+            <div class="login-header">
+
+                <span class="welcome">
+                    WELCOME BACK
+                </span>
+
+                <h2>
+                    Login to PhytoAI
+                </h2>
+
+                <p>
+                    Continue your leaf analysis journey.
+                </p>
+
+            </div>
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required>
+
+                    </div>
+
+                    <small
+                        class="error"
+                        id="emailError">
+                    </small>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <div class="password-label">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <div class="input-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            id="showPassword">
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <small
+                        class="error"
+                        id="passwordError">
+                    </small>
+
+                </div>
+
+
+
+                <!-- REMEMBER -->
+
+                <div class="remember-row">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="remember">
+
+                        <span class="checkmark"></span>
+
+                        Remember me
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton">
+
+                    <span>
+                        Login
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- DIVIDER -->
+
+            <div class="divider">
+
+                <span>OR</span>
+
+            </div>
+
+
+
+            <!-- DEMO SOCIAL BUTTONS -->
+
+            <div class="social-login">
+
+                <button
+                    type="button"
+                    class="social-button"
+                    id="googleLogin">
+
+                    <i class="fa-brands fa-google"></i>
+
+                    Continue with Google
+
+                </button>
+
+            </div>
+
+
+
+            <!-- SIGN UP -->
+
+            <p class="signup-text">
+
+                Don't have an account?
+
+                <a href="#" id="signupLink">
+                    Create Account
+                </a>
+
+            </p>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div
+        class="toast"
+        id="toast">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <span id="toastMessage">
+            Login successful
+        </span>
+
+    </div>
+
+
+
+    <script src="login.js"></script>
+
+</body>
+
+</html>

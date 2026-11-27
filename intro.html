@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PhytoAI | Loading</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="intro.css">
+
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="intro-background">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="vignette"></div>
+    <div class="dust-layer" id="dustLayer"></div>
+</div>
+
+
+<!-- STAGE -->
+
+<main class="intro-stage" id="introStage">
+
+    <div class="intro-brand" id="introBrand">
+
+        <div class="brand-icon">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+
+        <span>PhytoAI</span>
+
+    </div>
+
+
+    <div class="intro-scene">
+
+        <!-- Depth leaves behind the main leaf -->
+        <i class="fa-solid fa-leaf back-leaf back-leaf-1"></i>
+        <i class="fa-solid fa-leaf back-leaf back-leaf-2"></i>
+
+        <!-- Soft ground shadow -->
+        <div class="scene-shadow"></div>
+
+        <!-- Leaf being eaten -->
+        <div class="intro-leaf" id="introLeaf">
+            <i class="fa-solid fa-leaf"></i>
+            <span class="bite bite-1"></span>
+            <span class="bite bite-2"></span>
+            <span class="bite bite-3"></span>
+        </div>
+
+        <!-- Bug that flies in and eats it -->
+        <div class="intro-bug" id="introBug">
+            <i class="fa-solid fa-bug"></i>
+        </div>
+
+        <!-- Falling crumbs while eating -->
+        <div class="intro-crumbs" id="introCrumbs"></div>
+
+        <!-- Scan sweep after the leaf is gone -->
+        <div class="scan-sweep" id="scanSweep"></div>
+
+    </div>
+
+
+    <p class="intro-status" id="introStatus">
+        Getting things ready...
+    </p>
+
+    <div class="intro-progress">
+        <span id="introProgressBar"></span>
+    </div>
+
+
+    <button class="intro-skip" id="introSkip" type="button">
+        Skip
+        <i class="fa-solid fa-forward"></i>
+    </button>
+
+</main>
+
+
+<!-- IRIS TRANSITION -->
+<div class="intro-transition" id="introTransition"></div>
+
+
+<script src="intro.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhytoAI | Smart Plant Health</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="glow glow-three"></div>
+
+    <span class="floating-leaf leaf-1">🌿</span>
+    <span class="floating-leaf leaf-2">🍃</span>
+    <span class="floating-leaf leaf-3">🌱</span>
+    <span class="floating-leaf leaf-4">🍃</span>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+<div class="app">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+
+        <div>
+            <strong>PhytoAI</strong>
+            <small>Smart Plant Health</small>
+        </div>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="#home" class="nav-link active">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="#detect" class="nav-link">
+            <i class="fa-solid fa-microscope"></i>
+            Detect
+        </a>
+
+        <a href="#learn" class="nav-link">
+            <i class="fa-solid fa-seedling"></i>
+            Know More
+        </a>
+
+        <a href="#diseases" class="nav-link">
+            <i class="fa-solid fa-virus"></i>
+            Diseases
+        </a>
+
+        <a href="#history" class="nav-link">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            History
+        </a>
+
+        <a href="#about" class="nav-link">
+            About
+        </a>
+
+    </nav>
+
+
+    <div class="nav-right">
+
+        <div class="nav-search">
+
+            <input
+                type="text"
+                id="navSearch"
+                placeholder="Search disease...">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+
+        <div class="notification-wrap">
+
+            <button class="icon-button" id="notificationBtn">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification" id="notificationDot"></span>
+            </button>
+
+        </div>
+
+
+        <div class="profile-circle" id="profileBtn">
+    <i class="fa-solid fa-user"></i>
+</div>
+
+    </div>
+
+
+    <!-- ================= PROFILE PANEL ================= -->
+
+     <div class="profile-overlay" id="profileOverlay"></div>
+
+    <div class="profile-panel" id="profilePanel">
+
+    <!-- Close button -->
+    <button class="profile-close" id="profileClose">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+
+    <!-- Profile Header -->
+
+    <div class="profile-header">
+
+        <div class="profile-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <h2 id="profileName">
+            PhytoAI User
+        </h2>
+
+        <p id="profileEmail">
+            user@example.com
+        </p>
+
+    </div>
+
+
+    <!-- Profile Information -->
+
+    <div class="profile-info">
+
+        <div class="profile-item">
+
+            <div class="profile-item-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div>
+                <span>Detection Status</span>
+                <strong>AI Ready</strong>
+            </div>
+
+        </div>
+
+
+        <div class="profile-item">
+
+            <div class="profile-item-icon">
+                <i class="fa-solid fa-microscope"></i>
+            </div>
+
+            <div>
+                <span>Leaf Scans</span>
+                <strong id="scanCount">0</strong>
+            </div>
+
+        </div>
+
+
+        <div class="profile-item">
+
+            <div class="profile-item-icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+            </div>
+
+            <div>
+                <span>Last Activity</span>
+                <strong id="lastActivity">
+                    No activity
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Profile Buttons -->
+
+    <div class="profile-actions">
+
+             <button class="profile-action">
+
+                  <i class="fa-solid fa-user-pen"></i>
+
+                 Edit Profile
+
+            </button>
+
+
+             <button class="profile-action">
+
+                 <i class="fa-solid fa-gear"></i>
+
+                 Settings
+
+            </button>
+
+
+             <button
+            class="profile-action logout"
+            id="logoutBtn">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+             </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= NOTIFICATION PANEL ================= -->
+
+    <div class="notification-overlay" id="notificationOverlay"></div>
+
+    <div class="notification-panel" id="notificationPanel">
+
+        <button class="profile-close" id="notificationClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="notification-header">
+            <h2>Notifications</h2>
+            <p>Recent activity from your scans</p>
+        </div>
+
+        <div class="notification-list" id="notificationList">
+
+            <div class="history-empty">
+                <i class="fa-solid fa-bell-slash"></i>
+                <p>No notifications yet.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section id="home" class="hero section">
+
+    <div class="hero-content">
+
+        <span class="badge">
+            <span></span>
+            AI POWERED
+        </span>
+
+        <h1>
+            Detect Plant Leaf 
+            <br>
+            Diseases
+            <span>Instantly by AI</span>
+        </h1>
+
+        <p>
+            Upload a leaf image and our AI will identify
+            possible diseases and give you the best
+            treatment recommendations.
+        </p>
+
+
+        <a href="#detect" class="primary-button">
+
+            <i class="fa-solid fa-microscope"></i>
+
+            Start Detection
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>100+</strong>
+                <span>Diseases</span>
+            </div>
+
+            <div>
+                <strong>99.6%</strong>
+                <span>Accuracy</span>
+            </div>
+
+            <div>
+                <strong>12K+</strong>
+                <span>Farmers</span>
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- real leaf 3D -->
+
+    <div class="hero-visual">
+
+    <!-- Rotating outer rings -->
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+
+    <!-- Main scanning circle -->
+    <div class="scan-ring">
+
+        <!-- Moving scanner -->
+        <div class="scanner-line"></div>
+
+    </div>
+
+    <!-- Real Leaf -->
+    <div class="real-leaf">
+        <img
+            src="asset/real.leaf-removebg-preview.png"
+            alt="Real Plant Leaf"
+        >
+    </div>
+
+    <!-- AI Scanning Badge -->
+         <div class="ai-scanning">
+         <span></span>
+             AI SCANNING
+         </div>
+
+    </div>
+
+
+    <!-- Hero glass-card -->
+
+    <!-- =========================================
+     ANIMATED PLANT SHOWCASE
+    ========================================= -->
+<div class="plant-showcase glass-card">
+
+    <div class="showcase-badge">
+        <span class="pulse-dot"></span>
+        AI PLANT VISION
+    </div>
+
+    <div class="plant-display">
+
+        <div class="plant-glow"></div>
+
+        <img
+            src="asset/tomato.png"
+            class="showcase-plant"
+            id="plantImage"
+            alt="Tomato Plant"
+        >
+
+    </div>
+
+    <div class="plant-info">
+
+        <span class="plant-category">
+            PLANT SPECIES
+        </span>
+
+        <h2 id="plantName">
+            Tomato
+        </h2>
+
+        <p id="plantDescription">
+            Analyze tomato leaves and detect common diseases using AI.
+        </p>
+
+    </div>
+
+    <div class="plant-indicators">
+
+        <button
+            class="plant-dot active"
+            data-index="0">
+        </button>
+
+        <button
+            class="plant-dot"
+            data-index="1">
+        </button>
+
+        <button
+            class="plant-dot"
+            data-index="2">
+        </button>
+
+    </div>
+
+    <div class="plant-counter">
+        <span id="plantCounter">01</span>
+        <span>/ 03</span>
+    </div>
+
+</div>
+
+    
+</section>
+
+
+
+<!-- =====================================================
+     DETECT
+===================================================== -->
+
+<section id="detect" class="section detect-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                AI DIAGNOSIS
+            </span>
+
+            <h2>
+                Detect Plant Disease
+            </h2>
+
+            <p>
+                Upload a clear image of a plant leaf
+                and let PhytoAI analyze it.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="detect-grid">
+
+
+    <!-- =========================================
+     UPLOAD SECTION
+     ========================================= -->
+
+<div class="upload-card glass-card">
+
+    <div class="upload-icon">
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+    </div>
+
+    <h2>
+        Upload Leaf Image
+    </h2>
+
+    <p>
+        Drag & drop your leaf image here by removing background.
+    </p>
+
+
+    <label
+        for="leafImage"
+        class="choose-image-btn">
+
+        <i class="fa-solid fa-folder-open"></i>
+
+        Choose Image
+
+    </label>
+
+
+    <input
+        type="file"
+        id="leafImage"
+        accept="image/png,image/jpeg,image/webp"
+        hidden
+    >
+
+
+    <!-- Selected file name -->
+
+    <div
+        class="selected-file"
+        id="selectedFile">
+
+        No image selected
+
+    </div>
+
+
+    <button
+        id="detectButton"
+        class="detect-button"
+        disabled>
+
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+        Detect Disease
+
+    </button>
+
+</div>
+
+
+<!-- =========================================
+     LIVE AI SCANNER
+========================================= -->
+
+<div class="scanner-card glass-card">
+
+    <!-- Header -->
+    <div class="scanner-header">
+
+        <div>
+            <span class="scanner-label">
+                LIVE SCANNER
+            </span>
+
+            <h2>
+                AI Leaf Analysis
+            </h2>
+        </div>
+
+        <div class="live-status">
+            <span class="live-dot"></span>
+            LIVE
+        </div>
+
+    </div>
+
+
+    <!-- Scanner Area -->
+    <div class="scanner-area" id="scannerArea">
+
+        <!-- Animated Rings -->
+        <div class="scanner-ring ring-one"></div>
+        <div class="scanner-ring ring-two"></div>
+        <div class="scanner-ring ring-three"></div>
+
+
+        <!-- Image -->
+        <div class="scan-image-container">
+
+            <!-- Default image before upload -->
+            <div class="scanner-placeholder" id="scannerPlaceholder">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                <span>
+                    Upload a leaf image
+                </span>
+
+            </div>
+
+
+            <!-- Uploaded image -->
+            <img
+                id="uploadedLeaf"
+                class="uploaded-leaf"
+                alt="Uploaded Leaf"
+            >
+
+        </div>
+
+
+        <!-- Scanner Line -->
+        <div
+            class="scanner-line"
+            id="scannerLine">
+        </div>
+
+
+        <!-- Scan Status -->
+        <div
+            class="scan-status"
+            id="scanStatus">
+
+            Ready to analyze
+
+        </div>
+
+
+        <!-- Bottom line -->
+        <div class="scanner-bottom-line"></div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+
+<!-- AI RESULT -->
+<div class="analysis-result glass-card" id="analysisResult">
+
+    <div class="result-top">
+        <div>
+            <span class="result-label">AI ANALYSIS COMPLETE</span>
+            <h2>Leaf Diagnosis</h2>
+        </div>
+
+        <span class="result-status">
+            <i class="fa-solid fa-circle-check"></i>
+            Complete
+        </span>
+    </div>
+
+
+    <div class="result-content">
+
+        <div class="result-image-box">
+            <img id="resultLeafImage" src="" alt="Analyzed Leaf">
+        </div>
+
+        <div class="result-details">
+
+            <span class="result-small">DETECTED CONDITION</span>
+
+            <h3 id="resultDisease">
+                Early Blight
+            </h3>
+
+            <p id="resultDescription">
+                Your leaf shows symptoms commonly associated
+                with Early Blight.
+            </p>
+
+            <div class="result-confidence">
+
+                <div>
+                    <span>AI Confidence</span>
+                    <strong id="resultConfidence">99%</strong>
+                </div>
+
+                <div class="result-progress">
+                    <span id="resultProgress"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SYMPTOMS + POSSIBLE CAUSES -->
+
+    <div class="result-extra-grid">
+
+        <div class="result-extra-card">
+
+            <div class="result-extra-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <h4>Symptoms</h4>
+
+            <ul id="resultSymptoms"></ul>
+
+        </div>
+
+
+        <div class="result-extra-card">
+
+            <div class="result-extra-icon warn">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <h4>Possible Causes</h4>
+
+            <p id="resultCause"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECOMMENDED ACTION -->
+
+    <div class="result-action-card">
+
+        <div class="result-extra-icon">
+            <i class="fa-solid fa-seedling"></i>
+        </div>
+
+        <div>
+
+            <h4>Recommended Action</h4>
+
+            <p id="resultAction"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- PREMIUM UPSELL (full width, below everything) -->
+
+    <div class="result-premium-card">
+
+        <div class="result-premium-text">
+
+            <span class="premium-tag">
+                <i class="fa-solid fa-sparkles"></i>
+                PREMIUM LEAF DIAGNOSIS
+            </span>
+
+            <h4>Want a More Detailed Diagnosis?</h4>
+
+            <p>
+                Unlock detailed treatment plans, prevention methods,
+                disease severity, expert care tips and complete
+                plant health guidance.
+            </p>
+
+        </div>
+
+        <div class="result-premium-cta">
+
+            <span class="premium-price">₹99</span>
+
+            <button class="premium-button" type="button" id="premiumSubscribeBtn">
+                <i class="fa-solid fa-crown"></i>
+                Subscribe Now
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     KNOW MORE SECTION
+========================= -->
+
+<section class="learn-section" id="learn">
+
+    <div class="section-heading learn-heading">
+
+         <h2>
+        Know More About <span>Plant Leaves</span>
+         </h2>
+
+    </div>
+
+    <div class="learn-intro">
+            <p>
+            Learn how to identify healthy leaves, understand common
+            diseases, recognize symptoms, and keep your plants healthy.
+            </p>
+    </div>
+
+
+    <div class="learn-cards">
+
+        <!-- Card 1 -->
+        <div class="learn-card">
+
+            <div class="learn-icon">
+                🌱
+            </div>
+
+            <div class="learn-content">
+                <h3>Healthy Leaves</h3>
+
+                <p>
+                    Healthy leaves are usually green, firm, and free
+                    from unusual spots, holes, or discoloration.
+                </p>
+
+                <a href="Healthy.html" class="learn-btn">
+                     Learn More
+                     <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- Card 2 -->
+        <div class="learn-card">
+
+            <div class="learn-icon">
+                🦠
+            </div>
+
+            <div class="learn-content">
+                <h3>Common Diseases</h3>
+
+                <p>
+                    Learn about common plant leaf diseases such as
+                    Early Blight, Leaf Spot, Rust, and Powdery Mildew.
+                </p>
+
+                <button class="learn-btn" onclick="goToDiseases()">
+                    Explore Diseases
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                
+            </div>
+
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="learn-card">
+
+            <div class="learn-icon">
+                🔍
+            </div>
+
+            <div class="learn-content">
+                <h3>Leaf Symptoms</h3>
+
+                <p>
+                    Yellow spots, brown patches, curling, holes, and
+                    white powder can indicate different plant problems.
+                </p>
+
+                <a href="Leaf_Symptoms.html" class="learn-btn">
+                   Identify Symptoms
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Card 4 -->
+        <div class="learn-card">
+
+            <div class="learn-icon">
+                💧
+            </div>
+
+            <div class="learn-content">
+                <h3>Plant Care</h3>
+
+                <p>
+                    Proper watering, sunlight, soil, humidity, and
+                    nutrition can help prevent many plant problems.
+                </p>
+
+                <a href="Plant_Care.html" class="learn-btn">
+                   View Care Tips
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Information Popup -->
+
+    <div class="plant-info-modal" id="plantInfoModal">
+
+        <div class="plant-info-box">
+
+            <button class="close-info"
+                    onclick="closePlantInfo()">
+                ×
+            </button>
+
+            <div id="plantInfoContent"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     DISEASES LIBRARY
+========================= -->
+
+<section id="diseases" class="section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                KNOW YOUR PLANTS
+            </span>
+
+            <h2>
+                Diseases Library
+            </h2>
+
+            <p>
+                100+ conditions across apple, tomato, potato, rice, wheat,
+                mango, banana, citrus and 20+ other crops.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- DISEASE CARDS -->
+
+    <div class="diseases-grid diseases-grid-compact" id="diseasesGrid">
+
+
+        <article class="disease-card" data-id="pepper-bacterial-spot">
+
+            <div class="disease-image spot">
+                <img src="asset/pepper-bacterial-spot.jpg" alt="Pepper Bell Bacterial Spot leaf" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="disease-icon-fallback"><i class="fa-solid fa-bacterium"></i></div>
+            </div>
+
+            <div>
+
+                <span class="disease-tag">
+                    BACTERIAL
+                </span>
+
+                <h3>
+                    Pepper Bell Bacterial Spot
+                </h3>
+
+                <p>
+                    Spread by Xanthomonas bacteria through splashing water, contaminated tools, or infected seed and transplants.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="disease-card" data-id="potato-early-blight">
+
+            <div class="disease-image early">
+                <img src="asset/potato-early-blight.jpg" alt="Potato Early Blight leaf" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="disease-icon-fallback"><i class="fa-solid fa-disease"></i></div>
+            </div>
+
+            <div>
+
+                <span class="disease-tag">
+                    FUNGAL
+                </span>
+
+                <h3>
+                    Potato Early Blight
+                </h3>
+
+                <p>
+                    Caused by the fungus Alternaria solani, often triggered by warm, humid weather and stressed plants.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="disease-card" data-id="potato-late-blight">
+
+            <div class="disease-image early">
+                <img src="asset/potato-late-blight.jpg" alt="Potato Late Blight leaf" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="disease-icon-fallback"><i class="fa-solid fa-disease"></i></div>
+            </div>
+
+            <div>
+
+                <span class="disease-tag">
+                    FUNGAL
+                </span>
+
+                <h3>
+                    Potato Late Blight
+                </h3>
+
+                <p>
+                    Caused by the water mold Phytophthora infestans, which spreads rapidly in cool, wet conditions.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="disease-card" data-id="tomato-bacterial-spot">
+
+            <div class="disease-image spot">
+                <img src="asset/tomato-bacterial-spot.jpg" alt="Tomato Bacterial Spot leaf" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="disease-icon-fallback"><i class="fa-solid fa-bacterium"></i></div>
+            </div>
+
+            <div>
+
+                <span class="disease-tag">
+                    BACTERIAL
+                </span>
+
+                <h3>
+                    Tomato Bacterial Spot
+                </h3>
+
+                <p>
+                    Spread by Xanthomonas bacteria through splashing water, contaminated tools, or infected transplants.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <article class="disease-card" data-id="tomato-early-blight">
+
+            <div class="disease-image early">
+                <img src="asset/tomato-early-blight.jpg" alt="Tomato Early Blight leaf" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="disease-icon-fallback"><i class="fa-solid fa-disease"></i></div>
+            </div>
+
+            <div>
+
+                <span class="disease-tag">
+                    FUNGAL
+                </span>
+
+                <h3>
+                    Tomato Early Blight
+                </h3>
+
+                <p>
+                    Caused by Alternaria solani, commonly appearing on stressed or older plants during warm, humid weather.
+                </p>
+
+            </div>
+
+        </article>
+
+
+
+
+        <!-- VIEW MORE TILE (8th slot — opens the full disease library page) -->
+
+        <a class="disease-card view-more-card" href="more-diseases.html">
+
+            <div class="view-more-preview">
+
+                <span class="preview-thumb">
+                    <img src="asset/apple-scab.jpg" alt="" loading="lazy" onerror="this.style.display='none';">
+                </span>
+
+                <span class="preview-thumb">
+                    <img src="asset/citrus-canker.jpg" alt="" loading="lazy" onerror="this.style.display='none';">
+                </span>
+
+                <span class="preview-thumb">
+                    <img src="asset/rice-leaf-blast.jpg" alt="" loading="lazy" onerror="this.style.display='none';">
+                </span>
+
+                <span class="preview-thumb">
+                    <img src="asset/mango-anthracnose.jpg" alt="" loading="lazy" onerror="this.style.display='none';">
+                </span>
+
+            </div>
+
+            <span class="view-more-label">
+                <span class="view-more-text">View All</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+        </a>
+
+
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     IMAGE ZOOM LIGHTBOX
+===================================================== -->
+
+<div class="image-lightbox" id="imageLightbox">
+
+    <div class="lightbox-frame">
+
+        <div class="lightbox-image-wrap">
+
+            <img id="lightboxImage" src="" alt="">
+
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     HISTORY
+===================================================== -->
+
+<section id="history" class="section light-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                YOUR ACTIVITY
+            </span>
+
+            <h2>
+                Detection History
+            </h2>
+
+            <p>
+                View your previous plant disease
+                detections and results.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="history-card glass-card">
+
+        <div class="history-top">
+
+            <h3>
+                Recent Detections
+            </h3>
+
+            <button id="clearHistory">
+                Clear All
+            </button>
+
+        </div>
+
+
+        <div id="historyList">
+
+            <div class="history-empty">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <p>
+                    No detections yet.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about" class="section about-section">
+
+    <div class="about-content">
+
+        <span class="section-label">
+            ABOUT PHYTOAI
+        </span>
+
+        <h2>
+            Technology that helps
+            <span>plants thrive.</span>
+        </h2>
+
+        <p>
+            PhytoAI combines modern artificial intelligence
+            with a simple and beautiful interface to help
+            farmers, gardeners and plant lovers identify
+            common plant diseases.
+        </p>
+
+
+        <div class="about-features">
+
+            <div>
+
+                <i class="fa-solid fa-brain"></i>
+
+                <span>
+                    AI Powered
+                </span>
+
+            </div>
+
+            <div>
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <span>
+                    Fast Detection
+                </span>
+
+            </div>
+
+            <div>
+
+                <i class="fa-solid fa-mobile-screen"></i>
+
+                <span>
+                    Easy To Use
+                </span>
+
+            </div>
+
+            <div>
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>
+                    Secure
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="about-visual">
+
+        <div class="about-ring">
+
+            <div class="about-plant">
+                🌱
+            </div>
+
+        </div>
+
+        <div class="about-orbit"></div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEEDBACK
+===================================================== -->
+
+<section class="feedback-section section">
+
+    <div class="feedback-card glass-card">
+
+        <div>
+
+            <span class="section-label">
+                YOUR OPINION
+            </span>
+
+            <h2>
+                Help us improve PhytoAI.
+            </h2>
+
+            <p>
+                Tell us about your experience.
+            </p>
+
+        </div>
+
+
+        <form id="feedbackForm">
+
+            <div class="stars" id="stars">
+
+                <i data-rating="1"
+                   class="fa-regular fa-star"></i>
+
+                <i data-rating="2"
+                   class="fa-regular fa-star"></i>
+
+                <i data-rating="3"
+                   class="fa-regular fa-star"></i>
+
+                <i data-rating="4"
+                   class="fa-regular fa-star"></i>
+
+                <i data-rating="5"
+                   class="fa-regular fa-star"></i>
+
+            </div>
+
+
+            <textarea
+                id="feedback"
+                placeholder="Share your experience..."
+                required></textarea>
+
+
+            <button class="primary-button">
+
+                <i class="fa-solid fa-paper-plane"></i>
+
+                Submit Feedback
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+
+        <div>
+
+            <strong>PhytoAI</strong>
+
+            <small>
+                Smart Plant Health
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-links">
+
+        <div>
+
+            <h4>Quick Links</h4>
+
+            <a href="#home">Home</a>
+            <a href="#detect">Detect</a>
+            <a href="#plants">My Plants</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Explore</h4>
+
+            <a href="#diseases">Diseases</a>
+            <a href="#history">History</a>
+            <a href="#about">About</a>
+
+        </div>
+
+
+        <div>
+
+            <h4>Resources</h4>
+
+            <a href="#">Treatment Guide</a>
+            <a href="#">Plant Care</a>
+            <a href="#">FAQ</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 PhytoAI. All rights reserved.
+        </span>
+
+        <div>
+
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>

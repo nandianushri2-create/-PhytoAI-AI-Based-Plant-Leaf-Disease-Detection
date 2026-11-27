@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Care | PlantGuard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            min-height: 100vh;
+
+            color: #ffffff;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(80, 220, 100, 0.12),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 85% 70%,
+                    rgba(40, 160, 80, 0.10),
+                    transparent 35%
+                ),
+                #06140d;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =========================
+           BACKGROUND GLOW
+        ========================= */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            width: 420px;
+            height: 420px;
+
+            top: -180px;
+            right: -100px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(126, 227, 59, 0.12);
+
+            filter: blur(110px);
+
+            pointer-events: none;
+
+            z-index: -1;
+        }
+
+
+        body::after {
+
+            content: "";
+
+            position: fixed;
+
+            width: 380px;
+            height: 380px;
+
+            bottom: -180px;
+            left: -120px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(0, 180, 100, 0.10);
+
+            filter: blur(110px);
+
+            pointer-events: none;
+
+            z-index: -1;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        header {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            padding: 18px 7%;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.10);
+
+            background:
+                rgba(5, 25, 16, 0.72);
+
+            backdrop-filter: blur(20px);
+        }
+
+
+        .navbar {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            font-size: 22px;
+
+            font-weight: 700;
+        }
+
+
+        .logo i {
+
+            color: #7ee33b;
+
+            font-size: 25px;
+
+            filter:
+                drop-shadow(
+                    0 0 10px
+                    rgba(126,227,59,0.5)
+                );
+        }
+
+
+        .back-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 10px 18px;
+
+            border-radius: 50px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.15);
+
+            background:
+                rgba(255,255,255,0.07);
+
+            color:
+                rgba(255,255,255,0.85);
+
+            text-decoration: none;
+
+            transition: 0.3s ease;
+        }
+
+
+        .back-btn:hover {
+
+            color: #8bea45;
+
+            border-color:
+                rgba(126,227,59,0.4);
+
+            transform:
+                translateX(-4px);
+
+            box-shadow:
+                0 0 25px
+                rgba(126,227,59,0.10);
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+
+            max-width: 1250px;
+
+            min-height: 75vh;
+
+            margin: auto;
+
+            padding:
+                100px 7%
+                80px;
+
+            display: grid;
+
+            grid-template-columns:
+                1.1fr 0.9fr;
+
+            align-items: center;
+
+            gap: 70px;
+        }
+
+
+        .hero-text {
+
+            animation:
+                fadeUp 0.9s ease forwards;
+        }
+
+
+        .tag {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding:
+                9px 17px;
+
+            margin-bottom: 25px;
+
+            border-radius: 50px;
+
+            color: #8bea45;
+
+            background:
+                rgba(126,227,59,0.10);
+
+            border:
+                1px solid
+                rgba(126,227,59,0.25);
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+        }
+
+
+        .hero h1 {
+
+            font-size:
+                clamp(45px, 6vw, 75px);
+
+            line-height: 1.05;
+
+            margin-bottom: 25px;
+        }
+
+
+        .hero h1 span {
+
+            color: #7ee33b;
+
+            text-shadow:
+                0 0 30px
+                rgba(126,227,59,0.25);
+        }
+
+
+        .hero p {
+
+            max-width: 620px;
+
+            color:
+                rgba(255,255,255,0.65);
+
+            font-size: 17px;
+
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           3D PLANT VISUAL
+        ========================= */
+
+        .plant-visual {
+
+            min-height: 420px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            animation:
+                floating 5s ease-in-out infinite;
+        }
+
+
+        .visual-card {
+
+            width: 320px;
+
+            height: 320px;
+
+            border-radius:
+                45% 55%
+                55% 45%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(126,227,59,0.17),
+                    rgba(10,80,40,0.18)
+                );
+
+            border:
+                1px solid
+                rgba(126,227,59,0.25);
+
+            backdrop-filter:
+                blur(20px);
+
+            box-shadow:
+
+                0 30px 80px
+                rgba(0,0,0,0.35),
+
+                inset 0 0 40px
+                rgba(126,227,59,0.06);
+
+            transform:
+                rotate(-10deg);
+        }
+
+
+        .visual-card i {
+
+            font-size: 145px;
+
+            color: #7ee33b;
+
+            transform:
+                rotate(10deg);
+
+            filter:
+                drop-shadow(
+                    0 0 25px
+                    rgba(126,227,59,0.45)
+                );
+
+            animation:
+                glow 3s ease-in-out infinite;
+        }
+
+
+        .visual-card::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 110px;
+            height: 110px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(126,227,59,0.17);
+
+            filter: blur(40px);
+        }
+
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .content {
+
+            max-width: 1200px;
+
+            margin: auto;
+
+            padding:
+                70px 7%
+                120px;
+        }
+
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 55px;
+        }
+
+
+        .section-title span {
+
+            color: #7ee33b;
+
+            font-size: 13px;
+
+            letter-spacing: 2px;
+
+            font-weight: 600;
+        }
+
+
+        .section-title h2 {
+
+            margin-top: 12px;
+
+            font-size: 42px;
+        }
+
+
+        /* =========================
+           CARE GRID
+        ========================= */
+
+        .care-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+
+        .care-card {
+
+            padding: 32px;
+
+            border-radius: 28px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,255,255,0.09),
+                    rgba(255,255,255,0.035)
+                );
+
+            border:
+                1px solid
+                rgba(255,255,255,0.12);
+
+            backdrop-filter:
+                blur(20px);
+
+            transition:
+                transform 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+
+        .care-card:hover {
+
+            transform:
+                translateY(-10px);
+
+            border-color:
+                rgba(126,227,59,0.35);
+
+            box-shadow:
+                0 25px 60px
+                rgba(0,0,0,0.25);
+        }
+
+
+        .care-icon {
+
+            width: 60px;
+            height: 60px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 18px;
+
+            margin-bottom: 20px;
+
+            color: #7ee33b;
+
+            background:
+                rgba(126,227,59,0.10);
+
+            border:
+                1px solid
+                rgba(126,227,59,0.20);
+
+            font-size: 25px;
+        }
+
+
+        .care-card h3 {
+
+            font-size: 22px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .care-card p {
+
+            color:
+                rgba(255,255,255,0.62);
+
+            line-height: 1.7;
+
+            font-size: 15px;
+        }
+
+
+        .care-card ul {
+
+            padding-left: 20px;
+
+            margin-top: 15px;
+
+            color:
+                rgba(255,255,255,0.65);
+
+            line-height: 2;
+        }
+
+
+        /* =========================
+           DAILY CARE
+        ========================= */
+
+        .daily-care {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .care-step {
+
+            padding: 28px 20px;
+
+            text-align: center;
+
+            border-radius: 24px;
+
+            background:
+                rgba(126,227,59,0.06);
+
+            border:
+                1px solid
+                rgba(126,227,59,0.12);
+
+            transition: 0.3s ease;
+        }
+
+
+        .care-step:hover {
+
+            transform:
+                translateY(-8px);
+
+            background:
+                rgba(126,227,59,0.10);
+        }
+
+
+        .step-number {
+
+            width: 42px;
+            height: 42px;
+
+            margin:
+                0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background:
+                rgba(126,227,59,0.12);
+
+            color: #7ee33b;
+
+            border:
+                1px solid
+                rgba(126,227,59,0.25);
+
+            font-weight: 700;
+        }
+
+
+        .care-step h4 {
+
+            margin-bottom: 8px;
+        }
+
+
+        .care-step p {
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            color:
+                rgba(255,255,255,0.55);
+        }
+
+
+        /* =========================
+           WARNING SECTION
+        ========================= */
+
+        .warning {
+
+            margin-top: 55px;
+
+            padding: 30px;
+
+            border-radius: 25px;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 20px;
+
+            background:
+                rgba(255,180,50,0.06);
+
+            border:
+                1px solid
+                rgba(255,180,50,0.18);
+        }
+
+
+        .warning > i {
+
+            color: #ffc65c;
+
+            font-size: 25px;
+        }
+
+
+        .warning h3 {
+
+            margin-bottom: 8px;
+        }
+
+
+        .warning p {
+
+            color:
+                rgba(255,255,255,0.62);
+
+            line-height: 1.7;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+
+            padding:
+                30px 7%;
+
+            text-align: center;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            color:
+                rgba(255,255,255,0.45);
+
+            font-size: 13px;
+        }
+
+
+        footer i {
+
+            color: #7ee33b;
+
+            margin-right: 5px;
+        }
+
+
+        /* =========================
+           ANIMATIONS
+        ========================= */
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        @keyframes floating {
+
+            0%,
+            100% {
+
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-18px);
+            }
+        }
+
+
+        @keyframes glow {
+
+            0%,
+            100% {
+
+                filter:
+                    drop-shadow(
+                        0 0 20px
+                        rgba(126,227,59,0.35)
+                    );
+            }
+
+            50% {
+
+                filter:
+                    drop-shadow(
+                        0 0 40px
+                        rgba(126,227,59,0.65)
+                    );
+            }
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .hero {
+
+                grid-template-columns: 1fr;
+
+                text-align: center;
+
+                padding-top: 70px;
+
+                gap: 30px;
+            }
+
+
+            .hero p {
+
+                margin: auto;
+            }
+
+
+            .care-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .daily-care {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            header {
+
+                padding:
+                    15px 5%;
+            }
+
+
+            .hero {
+
+                padding:
+                    70px 5%
+                    50px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 44px;
+            }
+
+
+            .content {
+
+                padding:
+                    50px 5%
+                    80px;
+            }
+
+
+            .section-title h2 {
+
+                font-size: 33px;
+            }
+
+
+            .daily-care {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .visual-card {
+
+                width: 250px;
+                height: 250px;
+            }
+
+
+            .visual-card i {
+
+                font-size: 115px;
+            }
+
+
+            .back-btn span {
+
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html"
+               class="logo">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                PlantGuard
+
+            </a>
+
+
+            <a href="index.html"
+               class="back-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                <span>
+                    Back to Home
+                </span>
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <main>
+
+        <section class="hero">
+
+
+            <div class="hero-text">
+
+                <span class="tag">
+
+                    <i class="fa-solid fa-seedling"></i>
+
+                    PLANT CARE GUIDE
+
+                </span>
+
+
+                <h1>
+
+                    Take Care of
+                    <span>Your Plants</span>
+
+                </h1>
+
+
+                <p>
+
+                    Good plant care helps leaves stay
+                    healthy, supports growth and reduces
+                    the risk of disease. Learn the basics
+                    of watering, sunlight, soil and
+                    everyday plant maintenance.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- 3D VISUAL -->
+
+            <div class="plant-visual">
+
+                <div class="visual-card">
+
+                    <i class="fa-solid fa-seedling"></i>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             BASIC PLANT CARE
+        ========================= -->
+
+        <section class="content">
+
+
+            <div class="section-title">
+
+                <span>
+                    PLANT WELLNESS
+                </span>
+
+                <h2>
+                    Essential Plant Care
+                </h2>
+
+            </div>
+
+
+
+            <div class="care-grid">
+
+
+                <!-- WATER -->
+
+                <article class="care-card">
+
+                    <div class="care-icon">
+
+                        <i class="fa-solid fa-droplet"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Watering
+                    </h3>
+
+
+                    <p>
+
+                        Water is essential for plant growth,
+                        but the amount and frequency should
+                        suit the plant and its growing
+                        environment.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            Check soil moisture
+                        </li>
+
+                        <li>
+                            Avoid constant overwatering
+                        </li>
+
+                        <li>
+                            Make sure excess water can drain
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+
+                <!-- SUNLIGHT -->
+
+                <article class="care-card">
+
+                    <div class="care-icon">
+
+                        <i class="fa-solid fa-sun"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Sunlight
+                    </h3>
+
+
+                    <p>
+
+                        Plants need light to produce energy.
+                        However, different plants have
+                        different light requirements.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            Learn your plant's light needs
+                        </li>
+
+                        <li>
+                            Provide suitable sunlight
+                        </li>
+
+                        <li>
+                            Watch for signs of excessive light
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+
+                <!-- SOIL -->
+
+                <article class="care-card">
+
+                    <div class="care-icon">
+
+                        <i class="fa-solid fa-mountain"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Healthy Soil
+                    </h3>
+
+
+                    <p>
+
+                        Good soil provides plants with
+                        support, nutrients, air and water.
+                        Proper drainage is especially
+                        important.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            Use suitable soil
+                        </li>
+
+                        <li>
+                            Maintain good drainage
+                        </li>
+
+                        <li>
+                            Avoid compacted soil
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+
+                <!-- NUTRIENTS -->
+
+                <article class="care-card">
+
+                    <div class="care-icon">
+
+                        <i class="fa-solid fa-flask"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Plant Nutrients
+                    </h3>
+
+
+                    <p>
+
+                        Plants require nutrients for healthy
+                        growth. Nutrient requirements vary
+                        between different plants.
+
+                    </p>
+
+
+                    <ul>
+
+                        <li>
+                            Avoid excessive fertilization
+                        </li>
+
+                        <li>
+                            Follow suitable fertilizer guidance
+                        </li>
+
+                        <li>
+                            Observe plant growth
+                        </li>
+
+                    </ul>
+
+                </article>
+
+            </div>
+
+
+
+            <!-- =========================
+                 DAILY ROUTINE
+            ========================= -->
+
+            <div class="section-title"
+                 style="margin-top: 100px;">
+
+                <span>
+                    SIMPLE ROUTINE
+                </span>
+
+                <h2>
+                    Daily Plant Care
+                </h2>
+
+            </div>
+
+
+            <div class="daily-care">
+
+
+                <div class="care-step">
+
+                    <div class="step-number">
+                        01
+                    </div>
+
+                    <h4>
+                        Observe
+                    </h4>
+
+                    <p>
+                        Check leaves and stems
+                        for unusual changes.
+                    </p>
+
+                </div>
+
+
+
+                <div class="care-step">
+
+                    <div class="step-number">
+                        02
+                    </div>
+
+                    <h4>
+                        Check Soil
+                    </h4>
+
+                    <p>
+                        Feel the soil to determine
+                        whether watering is needed.
+                    </p>
+
+                </div>
+
+
+
+                <div class="care-step">
+
+                    <div class="step-number">
+                        03
+                    </div>
+
+                    <h4>
+                        Check Light
+                    </h4>
+
+                    <p>
+                        Make sure the plant receives
+                        suitable light.
+                    </p>
+
+                </div>
+
+
+
+                <div class="care-step">
+
+                    <div class="step-number">
+                        04
+                    </div>
+
+                    <h4>
+                        Maintain
+                    </h4>
+
+                    <p>
+                        Remove damaged material and
+                        keep the growing area clean.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================
+                 WARNING
+            ========================= -->
+
+            <div class="warning">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+
+                <div>
+
+                    <h3>
+                        Avoid Over-Care
+                    </h3>
+
+
+                    <p>
+
+                        More water, fertilizer or sunlight
+                        does not always mean healthier plants.
+                        Too much of anything can stress a plant.
+                        Always consider the specific needs of
+                        the plant you are growing.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+
+            <i class="fa-solid fa-leaf"></i>
+
+            PlantGuard — Plant Leaf Disease Detection
+
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* =========================
+           SCROLL REVEAL
+        ========================= */
+
+        const elements =
+            document.querySelectorAll(
+                ".care-card, .care-step, .warning"
+            );
+
+
+        const observer =
+            new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.style.opacity = "1";
+
+                            entry.target.style.transform =
+                                "translateY(0)";
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.15
+                }
+            );
+
+
+        elements.forEach(element => {
+
+            element.style.opacity = "0";
+
+            element.style.transform =
+                "translateY(30px)";
+
+            element.style.transition =
+                "opacity 0.7s ease, transform 0.7s ease";
+
+            observer.observe(element);
+
+        });
+
+
+
+        /* =========================
+           3D TILT EFFECT
+        ========================= */
+
+        const visual =
+            document.querySelector(".visual-card");
+
+
+        visual.addEventListener("mousemove", (event) => {
+
+            const rect =
+                visual.getBoundingClientRect();
+
+
+            const x =
+                event.clientX - rect.left;
+
+
+            const y =
+                event.clientY - rect.top;
+
+
+            const centerX =
+                rect.width / 2;
+
+
+            const centerY =
+                rect.height / 2;
+
+
+            const rotateX =
+                ((y - centerY) / centerY) * -8;
+
+
+            const rotateY =
+                ((x - centerX) / centerX) * 8;
+
+
+            visual.style.transform =
+                `rotateX(${rotateX}deg)
+                 rotateY(${rotateY}deg)
+                 rotate(-10deg)
+                 scale(1.03)`;
+
+        });
+
+
+        visual.addEventListener("mouseleave", () => {
+
+            visual.style.transform =
+                "rotate(-10deg)";
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>
